@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NØVA | Moda feminina</title>
+  <meta name="description" content="NØVA — moda feminina com delicadeza e sofisticação. Vestidos, blusas, calças, saias, conjuntos e casacos.">
+
+  <!-- Fontes do Google (opcional: se estiver sem internet, o site usa fontes do sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#app">Pular para o conteúdo</a>
+
+  <!-- Faixa de aviso no topo (texto editável em products.js > CONFIG_LOJA.topo) -->
+  <div class="topbar" id="topbar"></div>
+
+  <!-- ================= CABEÇALHO ================= -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+
+      <!-- Botão do menu (celular) -->
+      <button class="icone-btn menu-btn" type="button" data-action="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <a href="#/" class="logo" aria-label="NØVA — página inicial">NØVA</a>
+
+      <!-- Menu de navegação -->
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <a href="#/" data-nav="">Início</a>
+        <a href="#/catalogo" data-nav="catalogo">Catálogo</a>
+
+        <!-- Menu de categorias (preenchido pelo script.js) -->
+        <div class="nav__drop">
+          <button type="button" class="nav__drop-btn" data-action="drop-toggle" aria-haspopup="true" aria-expanded="false">
+            Categorias
+            <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="drop" id="menu-categorias"></div>
+        </div>
+
+        <a href="#/catalogo?novo=1">Novidades</a>
+        <a href="#/catalogo?promo=1">Ofertas</a>
+        <a href="#/contato" data-nav="contato">Contato</a>
+      </nav>
+
+      <!-- Pesquisa -->
+      <form class="busca-header" id="form-busca" role="search">
+        <label class="sr-only" for="busca-header">Pesquisar produtos</label>
+        <input type="search" id="busca-header" name="busca" placeholder="Buscar produtos..." autocomplete="off">
+        <button type="submit" aria-label="Buscar">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+      </form>
+
+      <!-- Favoritos e carrinho -->
+      <div class="acoes">
+        <a href="#/favoritos" class="icone-btn" aria-label="Meus favoritos">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span class="contador" id="cont-fav" hidden>0</span>
+        </a>
+        <a href="#/carrinho" class="icone-btn" aria-label="Meu carrinho">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="contador" id="cont-carrinho" hidden>0</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= CONTEÚDO (as páginas são desenhadas aqui pelo script.js) ================= -->
+  <main id="app" tabindex="-1"></main>
+
+  <!-- ================= RODAPÉ (preenchido pelo script.js) ================= -->
+  <footer class="rodape" id="rodape"></footer>
+
+  <!-- Janela rápida (escolher tamanho/cor) -->
+  <div class="modal" id="modal"></div>
+
+  <!-- Mensagens de confirmação -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- A ordem importa: primeiro os dados, depois a lógica -->
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
